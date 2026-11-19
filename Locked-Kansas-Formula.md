@@ -14,6 +14,48 @@ Locked by Morissa Benson on Nov 17, 2026 and confirmed Nov 19, 2026:
 2. No turnout adjustment, no expected-loss step, no registration-drop subtraction, no backward-solved layer.
 3. Registration is all registered voters (active + inactive). The Kansas SOS does not publish active registration by party.
 
+## Kansas final fitted equation
+
+> Kansas-only least-squares fits on all 105 counties, Kansas SOS data only; no other state's constant is used. \*2026 figures are UNOFFICIAL (SOS election night, last updated 11/08/2026 9:15 PM; certification Dec 1, 2026). These equations describe the county pattern. They do not change G or ΔG above. The registration-drop fit comes from the separate [expected-loss layer](Reverse-Math#expected-loss-residual-and-backward-solved-offset-votes-neiasd-method) on Reverse-Math.
+
+### Kansas equation: ΔG on the registration-share drop
+
+**ΔG\* = −1.0853 + (−0.3069) × (registration-share drop)**
+
+Equivalently, ΔG\* = −1.0853 − 0.3069 × (D 2022 − D 2026), the same quantity Reverse-Math calls the expected loss. D is the Democratic registration share in points (active + inactive); the drop is positive where the Democratic share of registration fell.
+
+| Term | Value |
+|---|---|
+| Constant | −1.0853 (SE 0.6621) |
+| Multiplier on the registration-share drop | −0.3069 (SE 0.4097; t = −0.75; p = 0.455) |
+| R² | 0.0054 |
+| Residual SD | 3.70 pts |
+| Counties (n) | 105 |
+
+**Plain note: the registration-drop multiplier explains almost none of the variance.** R² = 0.0054, so the registration-share drop accounts for about 0.5% of the county-to-county spread in ΔG\*, and the multiplier is not distinguishable from zero (p = 0.455). Most of each county's ΔG\* is the constant plus a county-specific residual (residual SD 3.70 pts).
+
+### Kansas forward surplus equations: S = m × (D/100) + b
+
+Here S is the Democratic surplus G (vote share − registration share, points) and D is the Democratic registration share (points).
+
+| Fit | n | Kansas equation | R² | Residual SD (pts) |
+|---|---|---|---|---|
+| 2022 (official) | 105 | S = 40.16 × (D/100) + 11.10 | 0.304 | 4.38 |
+| 2026\* (unofficial) | 105 | S\* = 67.60 × (D/100) + 6.30 | 0.681 | 3.31 |
+| Pooled, both years | 210 | S = 54.26 × (D/100) + 8.56 | 0.486 | 4.00 |
+
+Multiplier SEs: 5.98 (2022), 4.56 (2026\*), 3.87 (pooled).
+
+### Worked example: Seward (non-loss county; registered Democrats rose)
+
+| Step | Seward |
+|---|---|
+| Registration-share drop = D 2022 − D 2026 | 22.50 − 22.96 = −0.46 (unrounded −0.4623) |
+| Fitted ΔG\* = constant + multiplier × drop | −1.0853 + (−0.3069 × −0.4623) = −1.0853 + 0.1419 = −0.9434 |
+| Actual ΔG\* (from the worked example below) | +16.52\* |
+| Distance from the Kansas line = actual − fitted | +17.46\* |
+| 2026\* forward check: S\* = m × (D/100) + b | 67.6004 × (22.9644 ÷ 100) + 6.3014 = 21.83\*, matching line 9 of the worked example below |
+
 ## Why Kansas uses governor votes, not ballots cast
 
 The Nebraska and Iowa pages divide by ballots cast. Kansas can't, for two reasons.
