@@ -192,3 +192,204 @@ Largest to smallest population. G = 100 × Dem governor votes ÷ total governor 
 
 ---
 **Related:** [Home](Home) · [Locked Kansas Formula](Locked-Kansas-Formula) · [Floor and Ceiling Counties](Floor-and-Ceiling) · [Graphs](Graphs) · [Cedar County Audit (Nebraska)](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki/Cedar-Audit)
+
+
+## Expected-Loss Residual and Backward-Solved Offset Votes (NE/IA/SD method)
+
+> **Separate layer, added Nov 19, 2026 at Morissa Benson's request.** This section applies the reverse-factoring step used on the Nebraska, Iowa and South Dakota wikis. It is a separate layer on top of the locked Kansas formula. **Everything above this section is unchanged**, including G, ΔG, the Kansas-only forward fit and the 105-county table. The earlier note "Not computed here" describes that locked layer; this section adds the reverse step beside it. \*2026 figures are UNOFFICIAL (SOS election night, last updated 11/08/2026 9:15 PM; certification Dec 1, 2026).
+
+### The formulas, exactly as the other states define them
+
+- **Nebraska** (`nebraska-elections/statewide/scripts/analyze.py`): `regdrop = RD_2022 − RD_2026`; `resid = dG − regdrop` ("= change in D share of ballots"); `unexpl_votes = resid / 100 × ballots_2026`.
+- **Iowa** (`iowa-wiki/repo/scripts/resolve.py`): `reg_share_loss = R22 − R26`; `residual = dG − reg_share_loss`; `residual_votes = D26 − S22 / 100 × ballots26`. The statewide offset need is "switched votes = s × N; added votes = s × N ÷ (1 − p + s)", where s is the registration-share decline (plus any cushion), N is 2026 ballots and p is the 2026 Democratic share.
+- **South Dakota** (`south-dakota-elections/github_wiki_build_sd.py`): "Residual = ΔG − registration-share drop, where registration-share drop = Dem reg share 2022 − Dem reg share 2026"; "Implied extra (offset) votes = residual × 2026 ballots cast ÷ 100".
+
+All three are the same arithmetic. Applied to Kansas:
+
+- **Expected loss** (points) = Dem registration share 2022 − Dem registration share 2026
+- **Residual** (points) = ΔG − expected loss = Dem share of governor votes 2026 − Dem share of governor votes 2022
+- **Backward-solved offset votes** = residual ÷ 100 × 2026 total governor votes = 2026 Dem votes − (2022 Dem share × 2026 total governor votes)
+
+### Where Kansas has to differ
+
+1. **Denominator.** Nebraska's script, Iowa and South Dakota divide by ballots cast. Kansas uses **total governor votes** in both years, as locked. The 2022 ballots-cast file is broken in six counties, and 2026 county ballots cast are not posted. (The live Nebraska wiki also uses the governor-race total.) N in every formula here is the 2026 total governor votes, 1,094,842\* statewide.
+2. **Candidate field.** 2022 had four governor candidates and 2026 had two. Because the residual equals the change in Democratic share of all governor votes, it includes wherever the 31,558 Pyle and Cordell votes of 2022 went in 2026.
+3. **Registration snapshot.** 2026 registration is the Oct 1, 2026 SOS report; the Nov 2026 report is not posted.
+4. **Non-loss counties.** South Dakota and Iowa run the residual step only for counties that lost registered Democrats. Kansas has 12 non-loss counties (Johnson, Sedgwick, Riley, Butler, Saline, Ford, McPherson, Pottawatomie, Seward, Clay, Stevens, Greeley). They are marked † below and shown for completeness, and statewide totals are given with and without them.
+5. **Sign.** In Kansas the residual is negative in 88 of 105 counties: their Democratic share of governor votes fell. Their backward-solved figure is negative (fewer Democratic votes than the 2022 share would give on 2026 totals). Negative values are reported as computed, not set to zero.
+
+### Kansas-only constants for this layer
+
+Computed from Kansas data only; no other state's constant is used.
+
+- **Statewide pooled:** expected loss +0.76 points (registration share 26.49% → 25.73%), ΔG +1.57\*, residual +0.81\*.
+- **County residual:** median −2.93\*, mean −2.85\*, SD 3.86. Positive in 17 counties, negative in 88.
+- **Registration constant** (South Dakota's check, fitted on Kansas): ΔG = −1.09 − 0.31 × expected loss across 105 counties (slope SE 0.41, R² 0.005). In Kansas the registration-share decline explains almost none of the county-to-county spread in ΔG; South Dakota's own fit had a slope near 1.
+
+### Statewide backward solve
+
+| Measure | Votes\* |
+|---|---|
+| Statewide, pooled: residual +0.81 pts × 1,094,842 2026 governor votes ÷ 100 | +8,868 |
+| Sum of the 105 county figures (net) | +2,628 |
+| … the 93 counties that lost registered Democrats | −7,746 |
+| … the 12 non-loss counties † | +10,374 |
+| Raw rise in Democratic governor votes | +51,394 = 8,868 share gain + 42,526 from more governor votes at the 2022 share |
+| Offset need for the 0.76-point registration-share decline: switched / added votes | 8,326 / 16,516 |
+| Same, with a 1-point cushion | 19,274 / 37,491 |
+| Same, with a 2-point cushion | 30,223 / 57,665 |
+| Comparison, Nebraska wiki "gap in votes" (2026 Dem votes − 2022 Dem votes × registration ratio), county sum | +52,875 |
+| Comparison, Nebraska wiki "residual votes" (governor votes × ΔG ÷ 100), county sum | +9,634 |
+
+The pooled figure and the county sum differ because pooling also counts where the votes were cast: counties above the 2022 statewide Democratic share cast 59.53% of governor votes in 2022 and 61.95%\* in 2026, while most smaller, more Republican counties lost Democratic share. The offset need uses Iowa's formula with s = the statewide registration-share decline and p = the 2026 Democratic share (50.35%\*).
+
+### Worked example: Wyandotte
+
+Registration share 48.28% → 45.16%: expected loss 3.12 points. ΔG +8.18\*. Residual +8.18 − 3.12 = **+5.07\*** (Democratic share of governor votes 67.83% → 72.90%\*; computed from unrounded shares). Backward-solved offset votes +5.07 × 42,904 ÷ 100 = **+2,173\***, the same as 31,277 − 67.83% × 42,904.
+
+### Top and bottom counties
+
+Five highest residuals (population order):
+
+| County | Population | Dem reg share 2022 → 2026 | Expected loss (pts) | ΔG\* | Residual\* (pts) | Total gov votes 2026\* | Backward-solved offset votes\* |
+|---|---|---|---|---|---|---|---|
+| Wyandotte | 170,597 | 48.28% → 45.16% | +3.12 | +8.18 | +5.07 | 42,904 | +2,173 |
+| Finney | 37,505 | 22.08% → 22.14% | −0.06 | +8.82 | +8.88 | 9,191 | +816 |
+| Ford † | 33,993 | 24.11% → 23.84% | +0.27 | +10.09 | +9.82 | 7,183 | +705 |
+| Montgomery | 30,177 | 18.97% → 17.44% | +1.52 | +5.90 | +4.38 | 9,016 | +395 |
+| Seward † | 21,073 | 22.50% → 22.96% | −0.46 | +16.52 | +16.98 | 4,174 | +709 |
+
+Five lowest residuals (population order):
+
+| County | Population | Dem reg share 2022 → 2026 | Expected loss (pts) | ΔG\* | Residual\* (pts) | Total gov votes 2026\* | Backward-solved offset votes\* |
+|---|---|---|---|---|---|---|---|
+| Marshall | 9,852 | 18.89% → 16.20% | +2.69 | −6.34 | −9.02 | 3,885 | −351 |
+| Russell | 6,581 | 12.03% → 10.89% | +1.14 | −6.61 | −7.76 | 2,535 | −197 |
+| Pawnee | 5,991 | 15.27% → 12.83% | +2.43 | −5.46 | −7.89 | 2,047 | −162 |
+| Ottawa | 5,744 | 10.76% → 8.97% | +1.79 | −6.28 | −8.07 | 2,434 | −196 |
+| Mitchell | 5,590 | 12.48% → 9.85% | +2.63 | −5.27 | −7.89 | 2,480 | −196 |
+
+By backward-solved votes, the largest positive figures are Johnson † +6,907\*, Sedgwick † +4,086\*, Wyandotte +2,173\*, Finney +816\*, Seward † +709\*. The largest negative figures are Shawnee −1,776\*, Saline † −819\*, Reno −536\*, Jefferson −486\*, Ellis −445\*. Large counties dominate the vote figures because the residual is multiplied by each county's vote total.
+
+![Residual after the expected loss, by population](https://raw.githubusercontent.com/mbenson8989/Kansas-Election-Analysis/main/KS_Expected_Loss_Residual_Bars_by_Population.png)
+
+*Residual (ΔG minus expected loss) for all 105 counties, largest to smallest population. Orange: ceiling counties. Blue: floor counties. Hatched: non-loss counties.*
+
+> **Hypothesis label.** Turning the residual into "backward-solved offset votes" and calling them injected, switched or offset votes is Morissa Benson's hypothesis, which the arithmetic cannot test. The same number reflects candidate choice, the smaller 2026 field, crossover voting, turnout changes and any other cause. Candidate votes are not turnout, and registered Democrats are not the only people who vote for Democrats.
+
+### All 105 counties, expected-loss layer
+
+Largest to smallest population. † = non-loss county (registered Democrats did not fall). "Gap in votes" is the Nebraska wiki's comparison line: 2026 Dem votes − 2022 Dem votes × (Dem reg 2026 ÷ Dem reg 2022).
+
+| County | Population | Dem reg 2022 → 2026 | Dem reg share 2022 → 2026 | Expected loss (pts) | ΔG\* | Residual\* (pts) | Total gov votes 2026\* | Backward-solved offset votes\* | Gap in votes\* (NE comparison) |
+|---|---|---|---|---|---|---|---|---|---|
+| Johnson † | 636,906 | 151,045 → 159,036 | 32.59% → 33.48% | −0.89 | +1.44 | +2.34 | 295,428 | +6,907 | +18,026 |
+| Sedgwick † | 538,433 | 87,841 → 90,047 | 26.32% → 25.74% | +0.58 | +2.83 | +2.25 | 181,679 | +4,086 | +15,392 |
+| Shawnee | 178,607 | 36,863 → 35,880 | 31.42% → 30.50% | +0.92 | −1.63 | −2.55 | 69,600 | −1,776 | +1,470 |
+| Wyandotte | 170,597 | 44,524 → 42,849 | 48.28% → 45.16% | +3.12 | +8.18 | +5.07 | 42,904 | +2,173 | +8,399 |
+| Douglas | 120,920 | 37,265 → 36,810 | 45.34% → 45.45% | −0.12 | +0.44 | +0.56 | 50,732 | +283 | +3,240 |
+| Leavenworth | 84,590 | 13,744 → 13,182 | 25.33% → 22.50% | +2.83 | +3.13 | +0.30 | 28,286 | +84 | +1,240 |
+| Riley † | 72,598 | 11,014 → 11,370 | 28.24% → 27.98% | +0.25 | −0.66 | −0.92 | 19,946 | −183 | +510 |
+| Butler † | 69,484 | 7,874 → 7,998 | 16.93% → 15.79% | +1.14 | +0.08 | −1.06 | 25,933 | −276 | +411 |
+| Reno | 61,539 | 8,633 → 7,706 | 20.67% → 18.40% | +2.27 | −0.21 | −2.48 | 21,644 | −536 | +778 |
+| Saline † | 53,377 | 7,240 → 7,277 | 19.73% → 19.26% | +0.47 | −3.72 | −4.19 | 19,520 | −819 | −49 |
+| Crawford | 39,008 | 7,445 → 6,967 | 27.99% → 24.82% | +3.17 | +3.30 | +0.13 | 12,188 | +16 | +527 |
+| Finney | 37,505 | 4,720 → 4,647 | 22.08% → 22.14% | −0.06 | +8.82 | +8.88 | 9,191 | +816 | +1,674 |
+| Geary | 36,338 | 4,392 → 4,314 | 24.06% → 22.47% | +1.59 | +0.69 | −0.90 | 6,716 | −60 | +321 |
+| Miami | 36,240 | 4,795 → 4,593 | 18.52% → 17.37% | +1.15 | +1.84 | +0.69 | 14,042 | +97 | +515 |
+| Cowley | 34,382 | 4,386 → 3,938 | 21.26% → 19.07% | +2.20 | −0.79 | −2.98 | 10,453 | −312 | +42 |
+| Ford † | 33,993 | 3,813 → 4,096 | 24.11% → 23.84% | +0.27 | +10.09 | +9.82 | 7,183 | +705 | +997 |
+| Harvey | 33,580 | 5,854 → 5,569 | 24.77% → 23.96% | +0.81 | −1.05 | −1.86 | 13,653 | −254 | +402 |
+| Lyon | 32,266 | 5,331 → 5,057 | 25.32% → 24.33% | +0.98 | −0.86 | −1.85 | 11,216 | −207 | +648 |
+| Montgomery | 30,177 | 3,881 → 3,733 | 18.97% → 17.44% | +1.52 | +5.90 | +4.38 | 9,016 | +395 | +330 |
+| McPherson † | 30,064 | 2,923 → 2,965 | 15.44% → 15.10% | +0.33 | −1.61 | −1.94 | 11,482 | −223 | −118 |
+| Ellis | 29,075 | 3,755 → 3,633 | 19.23% → 17.62% | +1.61 | −2.57 | −4.19 | 10,623 | −445 | −278 |
+| Pottawatomie † | 27,186 | 2,648 → 2,689 | 14.61% → 13.92% | +0.69 | −2.20 | −2.89 | 10,798 | −312 | −265 |
+| Franklin | 26,299 | 3,758 → 3,378 | 19.11% → 17.33% | +1.78 | −0.06 | −1.84 | 9,758 | −179 | +297 |
+| Barton | 24,790 | 2,309 → 2,242 | 14.18% → 13.08% | +1.10 | −2.56 | −3.67 | 8,429 | −309 | −123 |
+| Sumner | 22,312 | 3,014 → 2,508 | 17.64% → 15.99% | +1.65 | −1.95 | −3.61 | 8,083 | −292 | +271 |
+| Seward † | 21,073 | 2,457 → 2,637 | 22.50% → 22.96% | −0.46 | +16.52 | +16.98 | 4,174 | +709 | +1,089 |
+| Labette | 19,685 | 2,807 → 2,662 | 21.17% → 19.39% | +1.78 | +1.33 | −0.45 | 5,819 | −26 | +50 |
+| Cherokee | 19,105 | 3,145 → 2,808 | 21.44% → 17.76% | +3.69 | +5.21 | +1.52 | 6,027 | +92 | +172 |
+| Dickinson | 18,637 | 1,854 → 1,708 | 13.42% → 12.26% | +1.16 | −4.38 | −5.54 | 7,160 | −396 | −131 |
+| Jefferson | 18,296 | 2,669 → 2,591 | 20.15% → 18.23% | +1.92 | −4.25 | −6.17 | 7,880 | −486 | −273 |
+| Atchison | 16,172 | 2,662 → 2,278 | 23.40% → 20.36% | +3.04 | +2.61 | −0.44 | 5,168 | −23 | +168 |
+| Osage | 15,693 | 2,066 → 1,835 | 17.19% → 15.07% | +2.12 | −3.97 | −6.09 | 6,062 | −369 | −182 |
+| Neosho | 15,637 | 1,993 → 1,774 | 17.40% → 16.00% | +1.41 | −1.38 | −2.79 | 4,895 | −136 | −9 |
+| Bourbon | 14,319 | 2,431 → 2,156 | 19.95% → 16.85% | +3.10 | +1.46 | −1.65 | 4,578 | −75 | +12 |
+| Jackson | 13,438 | 1,800 → 1,634 | 19.68% → 17.60% | +2.08 | −2.72 | −4.80 | 5,270 | −253 | +13 |
+| Allen | 12,302 | 1,470 → 1,282 | 16.64% → 14.43% | +2.21 | −0.59 | −2.80 | 4,067 | −114 | +61 |
+| Marion | 11,634 | 1,062 → 1,015 | 13.20% → 12.46% | +0.75 | −3.22 | −3.96 | 4,681 | −185 | −157 |
+| Nemaha | 10,054 | 1,113 → 907 | 15.07% → 12.13% | +2.94 | −4.57 | −7.51 | 4,466 | −335 | −139 |
+| Linn | 9,950 | 1,019 → 963 | 13.94% → 12.23% | +1.70 | −1.22 | −2.93 | 3,620 | −106 | −79 |
+| Marshall | 9,852 | 1,330 → 1,174 | 18.89% → 16.20% | +2.69 | −6.34 | −9.02 | 3,885 | −351 | −177 |
+| Rice | 9,266 | 929 → 815 | 14.45% → 12.36% | +2.10 | −0.69 | −2.79 | 3,215 | −90 | +64 |
+| Pratt | 9,117 | 780 → 760 | 14.15% → 13.28% | +0.86 | −4.68 | −5.54 | 3,280 | −182 | −95 |
+| Brown | 9,104 | 1,005 → 964 | 15.43% → 14.54% | +0.90 | −3.03 | −3.93 | 3,355 | −132 | −88 |
+| Cloud | 8,833 | 862 → 707 | 14.63% → 12.26% | +2.37 | −2.80 | −5.17 | 3,147 | −163 | +1 |
+| Coffey | 8,467 | 823 → 737 | 13.36% → 12.16% | +1.20 | −2.05 | −3.26 | 3,359 | −109 | −25 |
+| Wilson | 8,299 | 601 → 513 | 11.47% → 10.17% | +1.29 | +1.80 | +0.50 | 2,764 | +14 | +4 |
+| Anderson | 8,018 | 945 → 874 | 17.07% → 14.95% | +2.12 | +0.54 | −1.58 | 2,845 | −45 | 0 |
+| Clay † | 7,990 | 612 → 631 | 10.66% → 10.37% | +0.29 | −5.93 | −6.23 | 3,314 | −206 | −236 |
+| Thomas | 7,725 | 558 → 522 | 10.53% → 9.57% | +0.96 | −2.61 | −3.58 | 2,834 | −101 | −66 |
+| Doniphan | 7,594 | 582 → 527 | 11.91% → 10.45% | +1.46 | −0.06 | −1.52 | 2,558 | −39 | +1 |
+| Kingman | 7,029 | 691 → 649 | 12.81% → 11.44% | +1.37 | −3.40 | −4.76 | 3,095 | −147 | −90 |
+| Grant | 7,028 | 484 → 465 | 12.87% → 12.22% | +0.65 | −0.10 | −0.75 | 1,644 | −12 | +16 |
+| Wabaunsee | 7,018 | 783 → 732 | 14.72% → 13.71% | +1.01 | −5.55 | −6.56 | 3,246 | −213 | −171 |
+| Russell | 6,581 | 552 → 503 | 12.03% → 10.89% | +1.14 | −6.61 | −7.76 | 2,535 | −197 | −177 |
+| Ellsworth | 6,257 | 711 → 589 | 17.64% → 15.33% | +2.31 | −5.38 | −7.69 | 2,229 | −172 | −26 |
+| Pawnee | 5,991 | 578 → 460 | 15.27% → 12.83% | +2.43 | −5.46 | −7.89 | 2,047 | −162 | −34 |
+| Greenwood | 5,826 | 563 → 483 | 11.59% → 10.43% | +1.16 | −5.61 | −6.77 | 2,207 | −149 | −79 |
+| Sherman | 5,763 | 354 → 331 | 9.45% → 8.94% | +0.51 | −2.11 | −2.61 | 1,893 | −49 | −56 |
+| Ottawa | 5,744 | 472 → 351 | 10.76% → 8.97% | +1.79 | −6.28 | −8.07 | 2,434 | −196 | −5 |
+| Gray | 5,652 | 421 → 377 | 12.82% → 11.40% | +1.42 | −1.27 | −2.69 | 1,647 | −44 | −17 |
+| Mitchell | 5,590 | 519 → 415 | 12.48% → 9.85% | +2.63 | −5.27 | −7.89 | 2,480 | −196 | −20 |
+| Washington | 5,533 | 280 → 232 | 7.84% → 7.08% | +0.76 | −3.77 | −4.53 | 2,159 | −98 | −32 |
+| Harper | 5,370 | 485 → 458 | 13.41% → 11.84% | +1.56 | −3.50 | −5.06 | 1,847 | −94 | −100 |
+| Morris | 5,348 | 607 → 564 | 15.49% → 13.94% | +1.55 | −5.05 | −6.60 | 2,315 | −153 | −56 |
+| Norton | 5,288 | 328 → 304 | 9.91% → 8.78% | +1.14 | −4.24 | −5.38 | 1,798 | −97 | −62 |
+| Stevens † | 4,984 | 284 → 302 | 8.75% → 8.97% | −0.23 | −0.43 | −0.20 | 1,358 | −3 | −31 |
+| Scott | 4,815 | 277 → 271 | 8.06% → 7.76% | +0.30 | +0.55 | +0.25 | 1,649 | +4 | +1 |
+| Phillips | 4,728 | 291 → 251 | 7.40% → 6.28% | +1.12 | −3.55 | −4.67 | 1,971 | −92 | −74 |
+| Rooks | 4,646 | 315 → 309 | 8.63% → 8.61% | +0.02 | −5.18 | −5.21 | 1,931 | −101 | −135 |
+| Republic | 4,640 | 386 → 351 | 11.06% → 10.01% | +1.05 | −1.75 | −2.80 | 1,930 | −54 | −19 |
+| Barber | 4,083 | 310 → 256 | 10.64% → 8.96% | +1.68 | −1.96 | −3.64 | 1,655 | −60 | −11 |
+| Stafford | 4,005 | 277 → 264 | 10.79% → 10.01% | +0.78 | −3.42 | −4.20 | 1,507 | −63 | −61 |
+| Kearny | 3,888 | 279 → 249 | 12.47% → 11.31% | +1.16 | +1.19 | +0.02 | 1,030 | 0 | +41 |
+| Meade | 3,852 | 341 → 294 | 10.11% → 9.22% | +0.89 | −0.68 | −1.58 | 1,356 | −21 | +32 |
+| Haskell | 3,599 | 240 → 231 | 10.27% → 10.33% | −0.06 | −0.26 | −0.20 | 1,010 | −2 | +11 |
+| Smith | 3,566 | 296 → 272 | 10.75% → 9.55% | +1.20 | −3.74 | −4.95 | 1,519 | −75 | −73 |
+| Chautauqua | 3,321 | 230 → 186 | 9.23% → 8.06% | +1.17 | +3.63 | +2.47 | 1,109 | +27 | +53 |
+| Osborne | 3,285 | 354 → 287 | 13.34% → 11.15% | +2.18 | −4.91 | −7.10 | 1,293 | −92 | −57 |
+| Woodson | 3,118 | 260 → 219 | 11.97% → 9.69% | +2.28 | −0.08 | −2.36 | 1,113 | −26 | +5 |
+| Lincoln | 2,861 | 237 → 213 | 11.15% → 10.07% | +1.08 | −5.59 | −6.66 | 1,278 | −85 | −29 |
+| Rush | 2,845 | 248 → 209 | 11.14% → 9.46% | +1.68 | −3.29 | −4.97 | 1,287 | −64 | −15 |
+| Jewell | 2,830 | 191 → 170 | 8.83% → 7.63% | +1.20 | −6.47 | −7.67 | 1,199 | −92 | −65 |
+| Trego | 2,740 | 288 → 257 | 13.73% → 12.31% | +1.43 | −5.31 | −6.74 | 1,347 | −91 | −31 |
+| Decatur | 2,716 | 227 → 194 | 10.65% → 9.55% | +1.10 | −5.54 | −6.63 | 1,089 | −72 | −42 |
+| Logan | 2,661 | 164 → 132 | 8.73% → 6.88% | +1.85 | −1.01 | −2.86 | 1,103 | −32 | +14 |
+| Edwards | 2,640 | 292 → 221 | 15.13% → 12.01% | +3.12 | −3.01 | −6.13 | 1,019 | −62 | −4 |
+| Gove | 2,631 | 178 → 159 | 9.42% → 8.38% | +1.04 | −3.41 | −4.45 | 952 | −42 | −61 |
+| Ness | 2,617 | 196 → 168 | 10.16% → 8.55% | +1.62 | −0.49 | −2.10 | 1,071 | −23 | −8 |
+| Cheyenne | 2,604 | 187 → 159 | 9.51% → 7.88% | +1.63 | −0.20 | −1.84 | 1,065 | −20 | +21 |
+| Chase | 2,572 | 294 → 263 | 15.59% → 14.02% | +1.57 | −6.06 | −7.63 | 1,145 | −87 | −54 |
+| Hamilton | 2,500 | 153 → 122 | 11.15% → 9.30% | +1.85 | −1.72 | −3.57 | 568 | −20 | +4 |
+| Morton | 2,470 | 213 → 207 | 10.64% → 10.05% | +0.59 | −1.55 | −2.14 | 761 | −16 | −21 |
+| Elk | 2,458 | 226 → 181 | 12.38% → 9.58% | +2.79 | −3.55 | −6.34 | 997 | −63 | −28 |
+| Kiowa | 2,432 | 137 → 134 | 9.31% → 8.86% | +0.46 | −5.15 | −5.61 | 881 | −49 | −60 |
+| Rawlins | 2,431 | 193 → 152 | 9.45% → 7.77% | +1.68 | −5.48 | −7.16 | 1,073 | −77 | −32 |
+| Sheridan | 2,427 | 181 → 134 | 9.82% → 7.31% | +2.51 | −2.67 | −5.18 | 1,061 | −55 | −13 |
+| Graham | 2,371 | 194 → 176 | 10.89% → 9.68% | +1.22 | −2.77 | −3.98 | 1,012 | −40 | −20 |
+| Wichita | 2,031 | 136 → 120 | 9.98% → 9.69% | +0.28 | −0.74 | −1.03 | 692 | −7 | +5 |
+| Stanton | 1,986 | 143 → 120 | 13.17% → 12.00% | +1.17 | +0.27 | −0.89 | 524 | −5 | +17 |
+| Clark | 1,900 | 185 → 160 | 12.02% → 10.90% | +1.12 | −2.88 | −4.00 | 747 | −30 | −27 |
+| Comanche | 1,673 | 116 → 105 | 10.22% → 9.29% | +0.93 | −1.80 | −2.73 | 630 | −17 | −28 |
+| Hodgeman | 1,619 | 142 → 121 | 11.01% → 9.51% | +1.50 | −0.29 | −1.80 | 727 | −13 | −4 |
+| Lane | 1,508 | 89 → 85 | 7.90% → 7.58% | +0.32 | −4.50 | −4.82 | 649 | −31 | −32 |
+| Wallace | 1,441 | 55 → 51 | 4.86% → 4.37% | +0.50 | +0.54 | +0.05 | 592 | 0 | −3 |
+| Greeley † | 1,182 | 42 → 43 | 4.94% → 5.08% | −0.14 | −2.58 | −2.44 | 440 | −11 | −17 |
+
+**Verification of this layer:** two independent passes (pandas, and openpyxl/csv with exact fractions plus the re-downloaded SOS county pages), each re-reading the raw SOS files, compared 962 figures with 0 mismatches. Data: [KS_Expected_Loss_Residual_Offset_Votes_by_County.csv](https://github.com/mbenson8989/Kansas-Election-Analysis/blob/main/KS_Expected_Loss_Residual_Offset_Votes_by_County.csv).
+
+---
+**Related:** [Home](Home) · [Locked Kansas Formula](Locked-Kansas-Formula) · [Floor and Ceiling Counties](Floor-and-Ceiling) · [Graphs](Graphs) · [Cedar County Audit (Nebraska)](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki/Cedar-Audit)

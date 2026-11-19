@@ -65,3 +65,8 @@ Data files, charts and scripts: [mbenson8989/Kansas-Election-Analysis](https://g
 
 ---
 **Related:** [Bottom-Up Reverse Math](Reverse-Math) · [Locked Kansas Formula](Locked-Kansas-Formula) · [Floor and Ceiling Counties](Floor-and-Ceiling) · [Graphs](Graphs) · [Cedar County Audit (Nebraska)](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki/Cedar-Audit)
+
+
+## Added Nov 19, 2026: expected-loss residual layer
+
+At Morissa Benson's request, [Bottom-Up Reverse Math](Reverse-Math#expected-loss-residual-and-backward-solved-offset-votes-neiasd-method) now has a separate, labelled section that applies the Nebraska / Iowa / South Dakota reverse step: residual = ΔG − expected loss from the registration-share decline, then solved backward for offset votes, still on the governor-votes denominator. The locked G and ΔG above are unchanged. Statewide, the residual is +0.81\* points (+8,868\* votes pooled); the county median is −2.93\*, and the residual is negative in 88 of 105 counties. 2026 figures are unofficial.
