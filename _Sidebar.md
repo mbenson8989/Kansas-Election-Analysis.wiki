@@ -7,5 +7,6 @@
    - [Expected-loss residual layer](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Reverse-Math#expected-loss-residual-and-backward-solved-offset-votes-neiasd-method)
 5. [Locked Kansas Formula](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Locked-Kansas-Formula)
 6. [Graphs](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Graphs)
+7. [Kansas County PDF Information](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Kansas-County-PDF-Information)
 
 \*2026 figures are unofficial until the Dec 1, 2026 state certification.

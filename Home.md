@@ -13,6 +13,7 @@ Start with the Cedar County audit in Nebraska. That is where the method began. T
 3. [Locked Kansas Formula](Locked-Kansas-Formula): the equation, why Kansas uses governor votes, and a blank fill-in template
 4. [Floor and Ceiling Counties](Floor-and-Ceiling): the counties at the top and bottom, the floor and ceiling constants, and the ballots-cast (over-ballot) check
 5. [Graphs](Graphs): county slope chart, forward-fit scatter, ΔG by population, stacked share bars with registration loss
+6. [Kansas County PDF Information](Kansas-County-PDF-Information): downloadable 105-county PDF of Democratic registration, Democratic governor votes and total governor votes, 2022 vs 2026\*
 
 ## Statewide at a glance
 
