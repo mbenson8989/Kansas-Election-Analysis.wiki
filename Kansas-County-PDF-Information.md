@@ -26,9 +26,12 @@ Shading: rows shaded blue are counties where Democratic registration rose. Red v
 
 ## Statewide totals row
 
-| Dem Reg Share 2026 | Dem Reg 2022 | Dem Reg 2026 | Reg Change | Dem Gov Votes 2022 | Dem Gov Votes 2026\* | Vote Change | Total Gov Votes 2022 | Total Gov Votes 2026\* | Total Change |
-|---|---|---|---|---|---|---|---|---|---|
-| 25.7% | 523,317 | 521,669 | −1,648 (−0.3%) | 499,849 | 551,243\* | +51,394\* (+10.3%) | 1,008,998 | 1,094,842\* | +85,844\* (+8.5%) |
+| Measure | 2022 | 2026\* | Change # | Change % |
+|---|---|---|---|---|
+| Dem Reg Share 2026 % | | 25.7% | | |
+| Democratic registration | 523,317 | 521,669 | −1,648 | −0.3% |
+| Democratic governor votes | 499,849 | 551,243\* | +51,394\* | +10.3% |
+| Total governor votes (all candidates) | 1,008,998 | 1,094,842\* | +85,844\* | +8.5% |
 
 ## Verification
 
