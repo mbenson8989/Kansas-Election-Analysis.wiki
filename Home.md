@@ -4,7 +4,7 @@
 
 Method developed by Morissa Benson (CD3 Vice Chair, Nebraska GOP). It began with her [Cedar County Audit](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki/Cedar-Audit) on the [Nebraska Election Analysis wiki](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki), the origin of the ΔG method. This wiki applies the same county-by-county arithmetic to all 105 Kansas counties, using Kansas SOS numbers only, with one Kansas-specific change: the denominator is total governor votes in both years, because the Kansas ballots-cast data is not usable (see [Locked Kansas Formula](Locked-Kansas-Formula)). Compiled Nov 19 2026.
 
-## Pages
+## Contents
 
 Start with the Cedar County audit in Nebraska. That is where the method began. The Kansas pages then build up from one county (Seward) to the six largest counties, to all 105 counties, and to the formula.
 
@@ -63,10 +63,9 @@ Data files, charts and scripts: [mbenson8989/Kansas-Election-Analysis](https://g
 
 **Other state wikis:** [Nebraska](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki) · [Iowa](https://github.com/mbenson8989/Iowa-Election-Analysis/wiki) · [South Dakota](https://github.com/mbenson8989/South-Dakota-Election-Analysis/wiki) · [Texas](https://github.com/mbenson8989/Texas-Election-Analysis/wiki) · [Michigan](https://github.com/mbenson8989/Michigan-Election-Analysis/wiki)
 
----
-**Related:** [Bottom-Up Reverse Math](Reverse-Math) · [Locked Kansas Formula](Locked-Kansas-Formula) · [Floor and Ceiling Counties](Floor-and-Ceiling) · [Graphs](Graphs) · [Cedar County Audit (Nebraska)](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki/Cedar-Audit)
-
-
 ## Added Nov 19, 2026: expected-loss residual layer
 
 At Morissa Benson's request, [Bottom-Up Reverse Math](Reverse-Math#expected-loss-residual-and-backward-solved-offset-votes-neiasd-method) now has a separate, labelled section that applies the Nebraska / Iowa / South Dakota reverse step: residual = ΔG − expected loss from the registration-share decline, then solved backward for offset votes, still on the governor-votes denominator. The locked G and ΔG above are unchanged. Statewide, the residual is +0.81\* points (+8,868\* votes pooled); the county median is −2.93\*, and the residual is negative in 88 of 105 counties. 2026 figures are unofficial.
+
+---
+**Related:** [Bottom-Up Reverse Math](Reverse-Math) · [Locked Kansas Formula](Locked-Kansas-Formula) · [Floor and Ceiling Counties](Floor-and-Ceiling) · [Graphs](Graphs) · [Cedar County Audit (Nebraska)](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki/Cedar-Audit)

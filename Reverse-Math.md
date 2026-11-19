@@ -190,10 +190,6 @@ Largest to smallest population. G = 100 × Dem governor votes ÷ total governor 
 | Wallace | 1,441 | 78 | 672 | 55 | 1,131 | +6.74 | 69 | 592 | 51 | 1,168 | +7.29 | +0.54 |
 | Greeley | 1,182 | 114 | 453 | 42 | 851 | +20.23 | 100 | 440 | 43 | 847 | +17.65 | −2.58 |
 
----
-**Related:** [Home](Home) · [Locked Kansas Formula](Locked-Kansas-Formula) · [Floor and Ceiling Counties](Floor-and-Ceiling) · [Graphs](Graphs) · [Cedar County Audit (Nebraska)](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki/Cedar-Audit)
-
-
 ## Expected-Loss Residual and Backward-Solved Offset Votes (NE/IA/SD method)
 
 > **Separate layer, added Nov 19, 2026 at Morissa Benson's request.** This section applies the reverse-factoring step used on the Nebraska, Iowa and South Dakota wikis. It is a separate layer on top of the locked Kansas formula. **Everything above this section is unchanged**, including G, ΔG, the Kansas-only forward fit and the 105-county table. The earlier note "Not computed here" describes that locked layer; this section adds the reverse step beside it. \*2026 figures are UNOFFICIAL (SOS election night, last updated 11/08/2026 9:15 PM; certification Dec 1, 2026).

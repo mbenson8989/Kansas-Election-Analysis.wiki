@@ -1,0 +1,11 @@
+**Kansas ΔG wiki, reading order**
+
+1. [Home](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki)
+2. [Cedar County Audit (Nebraska)](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki/Cedar-Audit)
+3. [Floor and Ceiling Counties](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Floor-and-Ceiling)
+4. [Bottom-Up Reverse Math](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Reverse-Math)
+   - [Expected-loss residual layer](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Reverse-Math#expected-loss-residual-and-backward-solved-offset-votes-neiasd-method)
+5. [Locked Kansas Formula](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Locked-Kansas-Formula)
+6. [Graphs](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Graphs)
+
+\*2026 figures are unofficial until the Dec 1, 2026 state certification.
