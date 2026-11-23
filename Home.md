@@ -4,6 +4,8 @@
 
 Method developed by Morissa Benson (CD3 Vice Chair, Nebraska GOP). It began with her [Cedar County Audit](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki/Cedar-Audit) on the [Nebraska Election Analysis wiki](https://github.com/mbenson8989/Nebraska-Election-Analysis-/wiki), the origin of the ΔG method. This wiki applies the same county-by-county arithmetic to all 105 Kansas counties, using Kansas SOS numbers only, with one Kansas-specific change: the denominator is total governor votes in both years, because the Kansas ballots-cast data is not usable (see [Locked Kansas Formula](Locked-Kansas-Formula)). Compiled Nov 19 2026.
 
+**New here? Start with the [README](README).** &nbsp;|&nbsp; **[Resources](Resources): ten shareable county graphics and a Guarantee Clause graphic.**
+
 ## Contents
 
 Start with the Cedar County audit in Nebraska. That is where the method began. The Kansas pages then build up from one county (Seward) to the six largest counties, to all 105 counties, and to the formula.
