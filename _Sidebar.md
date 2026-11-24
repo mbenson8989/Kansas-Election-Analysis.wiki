@@ -10,6 +10,5 @@
 6. [Graphs](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Graphs)
 7. [Kansas County PDF Information](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Kansas-County-PDF-Information)
 8. [Resources](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Resources)
-9. [Removal Simulation (what-if)](https://github.com/mbenson8989/Kansas-Election-Analysis/wiki/Removal-Simulation)
 
 \*2026 figures are unofficial until the Dec 1, 2026 state certification.
