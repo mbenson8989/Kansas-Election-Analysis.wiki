@@ -231,3 +231,84 @@ Residual votes are removed only where positive (main scenario). Negative residua
 - **Verification:** two independent scripts (one parsing the raw SOS pages with an HTML parser and pandas, one with regular expressions, openpyxl and the csv module) computed every figure from the raw files and agreed with 0 mismatches. A third script then checked every number on this page against the second script, with 0 mismatches.
 
 *Prepared for Morissa Benson. Analytical observations only; no accusation is made against any person, county or official. 2026 figures are unofficial until the Dec 1, 2026 certification.*
+
+## Top-of-ballot races, including the four US House districts
+
+> Added Nov 24, 2026. Scope: every top-of-ballot race on the 2026\* Kansas ballot, federal and state: US Senate, US House KS-1 to KS-4, Governor, Secretary of State, State Treasurer and Commissioner of Insurance. **The Attorney General race is excluded by design** and is not computed. Legislative and State Board of Education races are not included. Same hypothetical what-if, constants and residuals as above; the residual is still a statistical distance from a fitted line, **not evidence of injected votes**. \*2026 figures are UNOFFICIAL (SOS election night, last updated 11/08/2026 9:15 PM CST; certification Dec 1, 2026).
+
+### Assumptions for this section
+
+1. Same equation and residuals as the sections above: S\* = 67.6004 × (D/100) + 6.3014 on the governor race, residual votes = residual points ÷ 100 × county governor votes, rounded to whole votes. The residual is treated as the injected amount and removed entirely.
+2. **US House allocation.** A county's residual votes go to the US House district that contains it. Four counties are split between two districts (Douglas, Jackson, Pawnee and Wyandotte). In those, the county's residual votes are divided between the districts in proportion to each district's share of the county's total US House votes, using the SOS county-by-district results, and rounded to whole votes by the largest-remainder method so the pieces add up to the county's residual exactly.
+3. Applying a governor-fit residual to US House races is an extrapolation; the equation was fit only on the governor race.
+4. Variants are as above: removal (D votes and race total both reduced) and flip (votes moved from D to R, total unchanged). Margin is D share − R share of all votes in the race (Libertarian candidates stay in the denominator). Competitive means within 5 points.
+5. The statewide rows (US Senate, Governor, Secretary of State, Treasurer, Insurance) are the same verified figures as in the tables above.
+
+### Combined top-of-ballot summary (margins)
+
+| Level | Race | Before | Main: removal | Main: flip | All residuals: removal | All residuals: flip | Winner change (main scenario) |
+|---|---|---|---|---|---|---|---|
+| Federal | US Senate | D +5.05 | D +3.76 | D +2.37 | D +4.93 | D +4.79 | No |
+| Federal | US House KS-1 | R +21.57 | R +24.03 | R +25.54 | R +22.35 | R +22.84 | No |
+| Federal | US House KS-2 | R +6.17 | R +7.23 | R +8.14 | R +5.05 | R +4.03 | No |
+| Federal | US House KS-3 | D +21.19 | D +21.03 | D +20.80 | D +22.09 | D +23.50 | No |
+| Federal | US House KS-4 | R +9.46 | R +12.32 | R +14.55 | R +12.21 | R +14.36 | No |
+| State | Governor | D +0.70 | R +0.66 | R +1.99 | D +0.57 | D +0.43 | Flips D → R |
+| State | Secretary of State | R +0.81 | R +2.20 | R +3.52 | R +0.95 | R +1.08 | No |
+| State | State Treasurer | R +6.88 | R +8.36 | R +9.60 | R +7.03 | R +7.15 | No |
+| State | Commissioner of Insurance | R +1.59 | R +2.99 | R +4.31 | R +1.73 | R +1.86 | No |
+
+### Seats and offices won, before and after
+
+| Group | Before | Main: removal | Main: flip | All residuals: removal | All residuals: flip |
+|---|---|---|---|---|---|
+| Federal: US Senate + 4 US House seats | 2 D, 3 R | 2 D, 3 R | 2 D, 3 R | 2 D, 3 R | 2 D, 3 R |
+| US House only (4 seats) | 1 D, 3 R | 1 D, 3 R | 1 D, 3 R | 1 D, 3 R | 1 D, 3 R |
+| State: 4 statewide offices (AG excluded) | 1 D, 3 R | 0 D, 4 R | 0 D, 4 R | 1 D, 3 R | 1 D, 3 R |
+
+### US House districts in detail
+
+| District | Democrat | Republican | Counties | Votes removed (main) | D share before → after (removal) | Margin before | After (removal) | After (flip) | Status after (removal) |
+|---|---|---|---|---|---|---|---|---|---|
+| KS-1 | Lauren Reinhold | Tracey Mann | 60 | 5,038 | 37.86% → 36.60% | R +21.57 (54,633 votes) | R +24.03 (59,671 votes) | R +25.54 (64,709 votes) | R |
+| KS-2 | Don Coover | Derek Schmidt | 27 | 2,419 | 45.04% → 44.50% | R +6.17 (15,166 votes) | R +7.23 (17,585 votes) | R +8.14 (20,004 votes) | R |
+| KS-3 | Sharice L. Davids | Eric Jenkins | 5 | 662 | 59.57% → 59.49% | D +21.19 (71,513 votes) | D +21.03 (70,851 votes) | D +20.80 (70,189 votes) | D |
+| KS-4 | Katy Tyndell | Ron Estes | 17 | 6,614 | 44.08% → 42.62% | R +9.46 (24,587 votes) | R +12.32 (31,201 votes) | R +14.55 (37,815 votes) | R |
+
+The four districts' removed votes add up to 14,733, the statewide total of positive residual votes.
+
+Secondary scenario (all residuals applied):
+
+| District | Net votes applied | Margin before | After (removal) | After (flip) | Status after (flip) |
+|---|---|---|---|---|---|
+| KS-1 | +1,616 | R +21.57 (54,633 votes) | R +22.35 (56,249 votes) | R +22.84 (57,865 votes) | R |
+| KS-2 | −2,628 | R +6.17 (15,166 votes) | R +5.05 (12,538 votes) | R +4.03 (9,910 votes) | R (competitive) |
+| KS-3 | −3,901 | D +21.19 (71,513 votes) | D +22.09 (75,414 votes) | D +23.50 (79,315 votes) | D |
+| KS-4 | +6,369 | R +9.46 (24,587 votes) | R +12.21 (30,956 votes) | R +14.36 (37,325 votes) | R |
+
+A negative net means the district's counties sit below the fitted line on balance, so the secondary scenario adds Democratic votes there.
+
+### Split counties: how residual votes were divided (sorted by population)
+
+| County | Population (2025) | District | US House votes in county | Share of county's US House votes | County residual votes | Allocated (main) | Allocated (all residuals) |
+|---|---|---|---|---|---|---|---|
+| Wyandotte | 170,597 | KS-2 | 27,488 | 64.22% | −3,899 | 0 | −2,504 |
+| Wyandotte | 170,597 | KS-3 | 15,313 | 35.78% | −3,899 | 0 | −1,395 |
+| Douglas | 120,920 | KS-1 | 39,518 | 78.16% | −3,245 | 0 | −2,536 |
+| Douglas | 120,920 | KS-2 | 11,045 | 21.84% | −3,245 | 0 | −709 |
+| Jackson | 13,438 | KS-1 | 4,940 | 94.26% | +16 | 15 | +15 |
+| Jackson | 13,438 | KS-2 | 301 | 5.74% | +16 | 1 | +1 |
+| Pawnee | 5,991 | KS-1 | 1,016 | 49.34% | +55 | 27 | +27 |
+| Pawnee | 5,991 | KS-4 | 1,043 | 50.66% | +55 | 28 | +28 |
+
+Douglas and Wyandotte have negative residuals, so nothing is removed from them in the main scenario.
+
+### What flips or becomes competitive (top of ballot)
+
+- **Governor** is the only top-of-ballot race that changes winner: D +0.70 becomes R +0.66 (removal) or R +1.99 (flip).
+- **US Senate** stays Democratic but becomes competitive: D +5.05 → D +3.76 (removal) or D +2.37 (flip).
+- **US House: no seat changes in any scenario.** KS-3 stays Democratic (D +21.19 → D +21.03 with removal). KS-1, KS-2 and KS-4 stay Republican, and their Republican margins widen in the main scenario. The House delegation stays 1 D, 3 R.
+- **KS-2** is the only district that moves inside 5 points, and only in the secondary scenario with the flip variant (R +6.17 → R +4.03), because its counties sit below the line on balance.
+- **Secretary of State and Insurance** stay Republican and competitive; **Treasurer** stays Republican and not competitive.
+
+**Verification for this section:** two independent scripts (HTML parser vs regular expressions, each with its own allocation code) computed every US House figure from the raw SOS county pages and agreed with 0 mismatches; for each district the county figures add up exactly to the statewide district totals on the SOS pages. A separate page check confirmed every number in this section with 0 mismatches. 2026 figures are unofficial until the Dec 1, 2026 certification.
